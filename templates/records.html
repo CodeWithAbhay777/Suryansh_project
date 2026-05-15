@@ -1,0 +1,223 @@
+{%extends 'base.html'%}
+{%block title%}Records:{%endblock title%}
+{%block body%}
+<form action="{% url 'records' %}" method="POST" novalidate class="max-w-6xl mx-auto bg-white p-6 rounded-lg shadow-lg shadow-violet-500 space-y-4">
+    {% csrf_token %}
+
+    <h2 class="text-2xl font-bold text-center text-purple-700">Pregnancy Records</h2>
+
+    <!-- Blood Group -->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label for='bloodGroup' class='font-semibold text-gray-700'>Blood Group</label>
+        <input type="text" id="bloodGroup" name="bloodGroup" class="w-full p-2 border rounded-md focus:ring focus:ring-purple-300" required>
+    </div>
+
+    <!-- Last Menstrual Period (LMP) -->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label for='lmp' class='font-semibold text-gray-700'>Last Menstrual Period (LMP)</label>
+        <input type="date" id="lmp" name="lmp" class="w-full p-2 border rounded-md focus:ring focus:ring-purple-300" required>
+    </div>
+
+    <!-- Estimated Due Date (EDD) -->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label for='edd' class='font-semibold text-gray-700'>Estimated Due Date (EDD)</label>
+        <input type="date" id="edd" name="edd" class="w-full p-2 border rounded-md focus:ring focus:ring-purple-300">
+    </div>
+
+    <!-- Sugar Levels for Each Trimester -->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class='font-semibold text-gray-700'>Sugar Levels (mg/dL)</label>
+        <div class="flex space-x-2">
+            <input type="text" id="sugar1" name="sugar1" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="1st Trimester">
+            <input type="text" id="sugar2" name="sugar2" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="2nd Trimester">
+            <input type="text" id="sugar3" name="sugar3" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="3rd Trimester">
+        </div>
+    </div>
+
+    <!-- Blood Pressure Levels for Each Trimester -->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class='font-semibold text-gray-700'>Blood Pressure (mmHg)</label>
+        <div class="flex space-x-2">
+            <input type="text" id="bp1" name="bp1" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="1st Trimester (e.g., 120/80)">
+            <input type="text" id="bp2" name="bp2" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="2nd Trimester (e.g., 125/85)">
+            <input type="text" id="bp3" name="bp3" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="3rd Trimester (e.g., 130/90)">
+        </div>
+    </div>
+
+    <!-- Hemoglobin Levels for Each Trimester -->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class='font-semibold text-gray-700'>Hemoglobin Level (g/dL)</label>
+        <div class="flex space-x-2">
+            <input type="number" id="hb1" name="hb1" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="1st Trimester">
+            <input type="number" id="hb2" name="hb2" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="2nd Trimester">
+            <input type="number" id="hb3" name="hb3" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="3rd Trimester">
+        </div>
+    </div>
+
+    <!--fetal heart rate-->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class='font-semibold text-gray-700'>Fetal Heart Rate</label>
+        <div class="flex space-x-2">
+            <input type="number" id="frt" name="frt" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="1st Trimester">
+            <input type="number" id="frt" name="frt" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="2nd Trimester">
+            <input type="number" id="frt" name="frt" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="3rd Trimester">
+        </div>
+    </div>
+    
+
+    <!-- Weight Gain Tracking for Each Trimester -->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class='font-semibold text-gray-700'>Weight Gain (kg)</label>
+        <div class="flex space-x-2">
+            <input type="text" id="weight1" name="weight1" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="1st Trimester">
+            <input type="text" id="weight2" name="weight2" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="2nd Trimester">
+            <input type="text" id="weight3" name="weight3" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="3rd Trimester">
+        </div>
+    </div>
+    
+    <!--Thyroid-->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class='font-semibold text-gray-700'>Thyroid Function Test </label>
+        <div class="flex space-x-2">
+            <input type="text" id="tft" name="tft" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="1st Trimester">
+            <input type="text" id="tft" name="tft" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="2nd Trimester">
+            <input type="text" id="tft" name="tft" class="w-1/3 p-2 border rounded-md focus:ring focus:ring-purple-300" required placeholder="3rd Trimester">
+        </div>
+    </div>
+
+    <!--vaccination-->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class="font-semibold text-gray-700">Vaccination</label>
+    
+        <div class="flex items-center space-x-4">
+            <input type="checkbox" id="tt_vaccine" name="vaccination" value="on" class="accent-black hover:accent-pink-500">
+            <label for="tt_vaccine" class="text-gray-600 font-medium">Tetanus (TT) Injection</label>
+        </div>
+    
+        <div class="flex items-center space-x-4">
+            <input type="checkbox" id="influenza_vaccine" name="vaccination" value="on" class="accent-black hover:accent-pink-500">
+            <label for="influenza_vaccine" class="text-gray-600 font-medium">Influenza Vaccine</label>
+        </div>
+    
+        <div class="flex items-center space-x-4">
+            <input type="checkbox" id="tdap_vaccine" name="vaccination"value="on" class="accent-black hover:accent-pink-500">
+            <label for="tdap_vaccine" class="text-gray-600 font-medium">Tdap Vaccine (Tetanus, Diphtheria, and Pertussis)</label>
+        </div>
+    </div>
+    
+    {% comment %} <!--ultrareport-->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label for="ultrareport" class="font-semibold text-gray-700">Ultrasound Reports</label>
+        <input type="file" id="ultrareport" name="ultrareport" class="w-full p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" placeholder="1st Trimester" required>
+        <input type="file" id="ultrareport" name="ultrareport" class="w-full p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" placeholder="2nd Trimester" required>
+        <input type="file" id="ultrareport" name="ultrareport" class="w-full p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" placeholder="3rd Trimester" required>
+        <p class="text-sm text-gray-500">Accepted formats: PDF, JPG, PNG</p>
+    </div> {% endcomment %}
+
+    <!--urine-->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class="font-semibold text-gray-700">Urine Test Reports</label>
+    
+        <div class="flex items-center space-x-4">
+            <span class="w-1/3 text-gray-600 font-medium">1st Trimester</span>
+            <input type="file" id="utr1" name="utr1" class="w-2/3 p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" required>
+        </div>
+    
+        <div class="flex items-center space-x-4">
+            <span class="w-1/3 text-gray-600 font-medium">2nd Trimester</span>
+            <input type="file" id="utr2" name="utr2" class="w-2/3 p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" required>
+        </div>
+    
+        <div class="flex items-center space-x-4">
+            <span class="w-1/3 text-gray-600 font-medium">3rd Trimester</span>
+            <input type="file" id="utr3" name="utr3" class="w-2/3 p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" required>
+        </div>
+    
+        <p class="text-sm text-gray-500 mt-2">Accepted formats: PDF, JPG, PNG</p>
+    </div>
+    
+
+    <!--sonography-->
+    <div class="flex flex-col space-y-4 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class="font-semibold text-gray-700">Ultrasound Scans</label>
+    
+        <div class="flex items-center space-x-4">
+            <span class="w-1/3 text-gray-600 font-medium">Dating Scan (6-9 weeks)</span>
+            <input type="file" name="sonography1" class="w-2/3 p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" required>
+        </div>
+    
+        <div class="flex items-center space-x-4">
+            <span class="w-1/3 text-gray-600 font-medium">NT Scan (11-14 weeks)</span>
+            <input type="file" name="sonography2" class="w-2/3 p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" required>
+        </div>
+    
+        <div class="flex items-center space-x-4">
+            <span class="w-1/3 text-gray-600 font-medium">Anomaly Scan (18-22 weeks)</span>
+            <input type="file" name="sonography3" class="w-2/3 p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" required>
+        </div>
+    
+        <div class="flex items-center space-x-4">
+            <span class="w-1/3 text-gray-600 font-medium">Growth Scan (Third Trimester)</span>
+            <input type="file" name="sonography4" class="w-2/3 p-2 border rounded-md focus:ring focus:ring-purple-300" accept=".pdf, .jpg, .jpeg, .png" required>
+        </div>
+    
+        <p class="text-sm text-gray-500 mt-2">Accepted formats: PDF, JPG, PNG</p>
+    </div>
+    
+
+    <!--infection-->
+    <div class="flex flex-col space-y-2 border-2 shadow-lg shadow-purple-300 p-4 rounded-lg">
+        <label class="font-semibold text-gray-700">Infection</label>
+    
+        <div class="flex items-center space-x-2">
+            <input type="checkbox" id="infection_checkbox" class="accent-black hover:accent-pink-500">
+            <label for="infection_checkbox" class="text-gray-600 font-medium">Have you had any infections?</label>
+        </div>
+    
+        <div id="infection_details" class="hidden">
+            <label for="infection" class="text-gray-600 font-medium">Please specify:</label>
+            <textarea name="infection" id="infection" class="w-full p-2 border rounded-md focus:ring focus:ring-purple-300"></textarea>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById("infection_checkbox").addEventListener("change", function() {
+            const details = document.getElementById("infection_details");
+            details.classList.toggle("hidden", !this.checked);
+        });
+    </script>
+    
+    <!-- Submit Button -->
+    <button type="submit" class="w-full bg-purple-600 text-white p-3 rounded-md hover:bg-purple-700 transition">Submit</button>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", function(event) {
+            if (/* some condition */) {
+                alert("Please fill all required fields before submitting.");
+                event.preventDefault();  // Stops form submission
+            }
+        });
+        
+    </script>
+    {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+            <div class="p-3 rounded-md {% if message.tags == 'success' %} bg-green-500 text-white {% elif message.tags == 'error' %} bg-red-500 text-white {% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if messages %}
+    <script>
+        {% for message in messages %}
+            alert("{{ message }}");
+        {% endfor %}
+    </script>
+    {% endif %}
+
+    
+</form>
+
+
+{%endblock body%}

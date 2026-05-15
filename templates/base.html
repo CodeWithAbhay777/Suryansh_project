@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block title%}{%endblock title%}:Medicose</title>
+    <link href="{% static 'css/main.css' %}" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-red-300 via-fuchsia-300 to-violet-400 text-white p-8 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Medicose</h1>
+        <nav>
+            <ul class="flex space-x-4">
+                <li><a href="{% url 'home' %}" class="hover:underline hover:text-green-950">Home</a></li>
+                <li><a href="{% url 'about' %}" class="hover:underline hover:text-green-950">About</a></li>
+                <li><a href="{% url 'contact' %}" class="hover:underline hover:text-green-950">Contact</a></li>s
+                <div class="relative inline-block text-left">
+                    <!-- Dropdown Button -->
+                    <button id="menu-button" type="button" class="inline-flex w-full justify-center gap-x-1.5 ">
+                        
+                        <div class="relative w-10 h-10 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
+                            <svg class="absolute w-12 h-12 text-purple-400 -left-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                            
+                        </div>
+                    </button>
+            
+                    <!-- Dropdown Menu -->
+                    <div id="dropdown-menu" class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 hidden">
+                        <div class="py-1">
+                            <a href="{% url 'login' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Log In</a>
+                            <a href="{% url 'register' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Register Yourself</a>
+                            <a href="{% url 'logout' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Log Out</a>
+                            <a href="{% url 'profile' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
+                            
+                            {% comment %} <form method="POST" action="#">
+                                <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100">Sign out</button>
+                            </form> {% endcomment %}
+                        </div>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+       
+    
+    </header>
+    <main class="flex-grow">
+        {% block body %}{% endblock %}
+    </main>
+    <!-- JavaScript for Dropdown -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const menuButton = document.getElementById("menu-button");
+            const dropdownMenu = document.getElementById("dropdown-menu");
+
+            menuButton.addEventListener("click", function() {
+                dropdownMenu.classList.toggle("hidden");
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener("click", function(event) {
+                if (!menuButton.contains(event.target) && !dropdownMenu.contains(event.target)) {
+                    dropdownMenu.classList.add("hidden");
+                }
+            });
+        });
+    </script>
+    <!--footer-->
+    <footer class="bg-gradient-to-b from-fuchsia-300 via-purple-400 to-violet-500 text-slate-900 py-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About Section -->
+                <div>
+                    <h2 class="text-xl font-semibold">About Medicose</h2>
+                    <p class="mt-2 text-sm text-gray-700">
+                        Your trusted companion in maternity care, providing expert guidance, health tracking, and personalized support.
+                    </p>
+                </div>
+    
+                <!-- Quick Links -->
+                <div>
+                    <h2 class="text-xl font-semibold">Quick Links</h2>
+                    <ul class="mt-2 space-y-2">
+                        <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                        <li><a href="{% url 'about' %}" class="hover:underline">About</a></li>
+                        <li><a href="{% url 'services' %}" class="hover:underline">Doctors</a></li>
+                        <li><a href="{% url 'contact' %}" class="hover:underline">Contact</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-xl font-semibold">Contact Us</h2>
+                    <p class="mt-2 text-sm text-gray-800">Email:sanjanagupta7770@gmail.com</p>
+                    <p class="text-sm text-gray-800">Phone:+91 8269271997</p>
+                    <p class="text-sm text-gray-800">Alternative Phone:+91 8269271997</p>
+                </div>
+    
+                <!-- Social Media -->
+                <div>
+                    <h2 class="text-xl font-semibold">Follow Us</h2>
+                    <div class="mt-2 flex space-x-4">
+                        <a href="#" class="hover:text-gray-900"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="hover:text-gray-900"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-gray-900"><i class="fab fa-instagram text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Copyright -->
+            <div class="mt-8 border-t border-white/20 pt-4 text-center text-slate-700 text-sm">
+                © 2025 Medicose. All rights reserved.
+            </div>
+        </div>
+        
+       
+    </footer>
+    {%block footer%}{%endblock%}
+
+</body>
+</html> 

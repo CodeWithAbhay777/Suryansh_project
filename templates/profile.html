@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block title %}
+  Profile
+{% endblock %}
+{% block body %}
+  <form method="POST" enctype="multipart/form-data" class="relative space-y-6 text-justify justify-normal justify-self-center max-w-2xl h-auto">
+    {% csrf_token %}
+
+    <!-- Profile Picture -->
+    <div class="grid grid-cols-3 gap-6 p-6 bg-white shadow-md rounded-lg">
+      <!-- Profile Picture -->
+      <div class="col-span-3 flex justify-center">
+        {% if profile.photo %}
+          <img src="{{ profile.photo.url }}" class="w-32 h-32 rounded-full object-cover ring-2 ring-indigo-600" />
+        {% else %}
+          <div class="w-32 h-32 rounded-full bg-gray-300 flex items-center justify-center text-gray-600 text-sm">No Photo</div>
+        {% endif %}
+      </div>
+
+      <!-- Upload Photo -->
+      <div class="col-span-3 flex justify-center">
+        <input type="file" name="photo" class="text-sm text-gray-700" />
+      </div>
+
+      <!-- First Name -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">First Name</label>
+        <input type="text" name="first_name" value="{{ profile.first_name }}" class="w-full mt-1 p-2 border rounded-md" />
+      </div>
+
+      <!-- Last Name -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Last Name</label>
+        <input type="text" name="last_name" value="{{ profile.last_name }}" class="w-full mt-1 p-2 border rounded-md" />
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Phone</label>
+        <input type="text" name="phone" value="{{ profile.phone }}" class="w-full mt-1 p-2 border rounded-md" />
+      </div>
+
+      <!-- Email -->
+      <div class="col-span-2">
+        <label class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" name="email" value="{{ profile.email }}" class="w-full mt-1 p-2 border rounded-md" />
+      </div>
+
+      <!-- Address -->
+      <div class="col-span-3">
+        <label class="block text-sm font-medium text-gray-700">Address</label>
+        <input type="text" name="address" value="{{ profile.address }}" class="w-full mt-1 p-2 border rounded-md" />
+      </div>
+
+      <!-- Language -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Language</label>
+        <select name="language" class="w-full mt-1 p-2 border rounded-md">
+          <option value="en" selected>English</option>
+          <option value="hi">Hindi</option>
+          <option value="es">Spanish</option>
+          <!-- Add more languages as needed -->
+        </select>
+      </div>
+
+      <!-- Accessibility -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Accessibility</label>
+        <select name="accessibility" class="w-full mt-1 p-2 border rounded-md">
+          <option value="default" selected>Default</option>
+          <option value="high-contrast">High Contrast</option>
+          <option value="large-text">Large Text</option>
+        </select>
+      </div>
+
+      <!-- Notification Toggle -->
+      <div class="flex flex-col justify-center items-start">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Notifications</label>
+        <label for="notifications" class="relative inline-flex cursor-pointer items-center">
+          <input type="checkbox" id="notifications" class="sr-only peer" />
+          <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-indigo-600 transition-all duration-300"></div>
+          <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-full peer-checked:bg-white shadow-md"></div>
+        </label>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <div class="flex flex-col justify-center items-start">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Dark Mode</label>
+        <label for="toggleSwitch" class="relative inline-flex cursor-pointer items-center">
+          <input type="checkbox" id="toggleSwitch" class="sr-only peer" />
+          <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-teal-800 transition-all duration-300"></div>
+          <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-full peer-checked:bg-white shadow-md"></div>
+        </label>
+      </div>
+
+      <!-- Help Button -->
+      <div class="flex flex-col justify-center items-start">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Help & Support</label>
+        <button type="button" class="px-4 py-2 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200">Get Help</button>
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-span-3 flex gap-4 justify-center mt-6">
+        <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Save</button>
+        <button type="button" class="px-4 py-1.5 bg-gray-300 text-black rounded-lg hover:bg-gray-400">Edit</button>
+      </div>
+    </div>
+  </form>
+  <script>
+    function previewProfilePhoto(input) {
+      const file = input.files[0]
+      const preview = document.getElementById('profilePreview')
+      if (file) {
+        const reader = new FileReader()
+        reader.onload = function (e) {
+          preview.src = e.target.result
+        }
+        reader.readAsDataURL(file)
+      }
+    }
+  </script>
+{% endblock %}
+{% block footer %}
+
+{% endblock %}

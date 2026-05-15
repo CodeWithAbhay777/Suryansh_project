@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}
+  Patient Details
+{% endblock %}
+
+{% block body %}
+  <div class="relative px-32 w-full">
+    <img src="https://img.freepik.com/premium-photo/pregnant-woman-pregnant-belly-pregnancy-pregnant-lady-motherhood-generative-ai_834602-31534.jpg" alt="Pregnant Woman" class="w-full h-[400px] brightness-100 contrast-100 -hue-rotate-60 saturate-50 blur-sm" />
+    <div class="absolute left-40 top-40 flex items-center justify-center text-white text-3xl font-bold">
+      <h3 class="text-white font-sans text-pretty text-left text-6xl shadow-xl">Enter your Details......</h3>
+    </div>
+  </div>
+  <form action="{% url 'Detail' %}" method="POST" class="max-w-6xl mx-auto bg-white p-6 rounded-lg shadow-lg shadow-violet-500 space-y-4">
+    {% csrf_token %}
+
+    <h2 class="text-4xl font-serif py-10 font-bold text-gray-800 text-center">Pregnancy Details</h2>
+
+    <!-- Patient Name -->
+    <div>
+      <label for="name" class="block text-lg font-semibold text-gray-700">Patient Name</label>
+      <input type="text" id="name" name="name" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Your Name" required />
+    </div>
+
+    <!-- Husband Name -->
+    <div>
+      <label for="husband_name" class="block text-lg font-semibold text-gray-700">Husband Name</label>
+      <input type="text" id="husband_name" name="husband_name" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Your Husband Name" required />
+    </div>
+
+    <!-- Phone Number -->
+    <div>
+      <label for="phone" class="block text-lg font-semibold text-gray-700">Phone Number</label>
+      <input type="tel" id="phone" name="phone" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Your phone number" required />
+    </div>
+
+    <!-- Alternate Number -->
+    <div>
+      <label for="alt_phone" class="block text-lg font-semibold text-gray-700">Alternate Number</label>
+      <input type="tel" id="alt_phone" name="alt_phone" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Your alternative phone number" />
+    </div>
+
+    <!-- Email Address -->
+    <div>
+      <label for="email" class="block text-lg font-semibold text-gray-700">Email Address</label>
+      <input type="email" id="email" name="email" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Your email" required />
+    </div>
+
+    <!-- Medical Conditions -->
+    <div>
+      <label for="medical_conditions" class="block text-lg font-semibold text-gray-700">Medical Conditions</label>
+      <textarea id="medical_conditions" name="medical_conditions" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Describe your medical condition in a few words wheather it is good or not" rows="3"></textarea>
+    </div>
+
+    <!-- Preferred Hospital -->
+    <div>
+      <label for="hospital" class="block text-lg font-semibold text-gray-700">Preferred Hospital</label>
+      <input type="text" id="hospital" name="hospital" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Your preferred hospital" />
+    </div>
+
+    <!-- Delivery Preference -->
+    <div>
+      <label for="delivery_preference" class="block text-lg font-semibold text-gray-700">Delivery Preference</label>
+      <select id="delivery_preference" name="delivery_preference" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300">
+        <option value="natural">Natural Birth</option>
+        <option value="c-section">C-Section</option>
+        <option value="not_sure">Not Sure</option>
+      </select>
+    </div>
+
+    <!-- Allergies -->
+    <div>
+      <label for="allergies_" class="block text-lg font-semibold text-gray-700">Do you have allergies?</label>
+      <input type="checkbox" id="allergies_" name="allergies_" class="accent-black hover:accent-pink-500" onchange="toggleAllergyInput()" />
+
+      <div id="aller" class="hidden">
+        <label for="allergies">Describe your allergies:</label>
+        <textarea id="allergies" name="allergies" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" rows="3"></textarea>
+      </div>
+    </div>
+    <script>
+      document.getElementById('allergies_').addEventListener('change', function () {
+        const details = document.getElementById('aller')
+        details.classList.toggle('hidden', !this.checked)
+      })
+    </script>
+
+    <!-- Number of children -->
+    <div>
+      <label for="no_of_childs" class="block text-lg font-semibold text-gray-700">Number of Children</label>
+      <input type="number" id="no_of_childs" name="no_of_childs" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Number of children" />
+    </div>
+
+    <!-- Height -->
+    <div>
+      <label for="height" class="block text-lg font-semibold text-gray-700">Height (cm)</label>
+      <input type="text" id="height" name="height" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Height in cm" />
+    </div>
+
+    <!-- C-Section History -->
+    <div>
+      <label for="c_section_history" class="block text-lg font-semibold text-gray-700">Have you had a C-Section before?</label>
+      <select id="c_section_history" name="c_section_history" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <!-- Age -->
+    <div>
+      <label for="age" class="block text-lg font-semibold text-gray-700">Age</label>
+      <input type="text" id="age" name="age" class="w-full p-2 border rounded-md focus:ring focus:ring-red-300" placeholder="Enter your age" />
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="w-full bg-fuchsia-500 text-white p-3 rounded-md hover:bg-purple-600 transition">Submit Details</button>
+  </form>
+
+  <!-- JavaScript for Allergy Input -->
+{% endblock %}

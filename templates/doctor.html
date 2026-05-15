@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Doctors Details{% endblock title %}
+
+{% block body %}
+<!-- 🔹 Hero Section -->
+<div class="relative flex justify-center items-center h-80 bg-gradient-to-tr from-red-200 via-violet-300 to-fuchsia-300">
+    <img src="https://th.bing.com/th/id/OIP.L7RgObgQiOiYWj5w2_eizwHaE7?rs=1&pid=ImgDetMain" alt="Doctor Background"
+        class="absolute max-w-full object-cover mix-blend-overlay">
+    <h2 class="relative text-7xl font-serif font-extrabold text-white drop-shadow-lg text-center">
+        Meet Our <span class="text-fuchsia-900">Top Doctors</span>
+    </h2>
+</div>
+
+<!-- 🔹 Doctors Section -->
+<div class="container mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        {% for doctor in doctors %}
+        <div class="bg-white rounded-2xl shadow-xl p-6 text-center transform transition duration-300 hover:scale-105">
+            <!-- Doctor Image -->
+            <div class="relative w-40 h-40 mx-auto overflow-hidden rounded-3xl border-4 border-gray-300">
+                <img src="{{ doctor.image.url }}" alt="{{ doctor.name }}" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Doctor Details -->
+            <h2 class="mt-4 text-2xl font-bold text-gray-800">{{ doctor.name }}</h2>
+            <p class="text-lg text-gray-600 font-semibold">{{ doctor.specialty }}</p>
+            <p class="text-gray-500">{{ doctor.hospital }}</p>
+
+            <!-- Availability -->
+            <p class="mt-3 text-sm text-gray-700">
+                <strong>Days:</strong> {{ doctor.available_days }} <br>
+                <strong>Timing:</strong> {{ doctor.available_time }}
+            </p>
+
+            <!-- Contact Buttons -->
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="mailto:{{ doctor.email }}" class="bg-blue-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-600">
+                    📧 Email
+                </a>
+                <a href="tel:{{ doctor.phone }}" class="bg-green-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-green-600">
+                    📞 Call
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock body %}

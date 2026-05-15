@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Help{% endblock title %}
+
+{% block body %}
+<div class="fixed bottom-5 right-5 w-80 max-w-sm rounded-2xl bg-white shadow-xl border border-gray-200 z-50">
+    <!-- Header -->
+    <div class="flex items-center justify-between p-4 border-b border-gray-200 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-t-2xl">
+      <h3 class="font-semibold text-lg">Finch from Medicose</h3>
+      <button class="text-white hover:text-gray-300">&times;</button>
+    </div>
+  
+    <!-- Chat Area -->
+    <div class="p-4 max-h-96 overflow-y-auto space-y-4 text-sm">
+      <div class="text-gray-500 text-center text-xs">April 6, 2025</div>
+  
+      <!-- Bot Message -->
+      <div class="flex gap-2 items-start">
+        <div class="w-6 h-6 bg-purple-500 text-white flex items-center justify-center rounded-full text-xs">🤖</div>
+        <div class="bg-gray-100 px-4 py-2 rounded-xl">Hi! 👋 I'm your Medicose Assistant.</div>
+      </div>
+  
+      <!-- User Inquiry -->
+      <div class="flex gap-2 justify-end">
+        <div class="bg-fuchsia-100 px-4 py-2 rounded-xl text-fuchsia-700 max-w-[70%]">What would you like help with?</div>
+      </div>
+  
+      <!-- Option Tags -->
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs cursor-pointer">Check symptoms</span>
+        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs cursor-pointer">Health tips</span>
+        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs cursor-pointer">Nutrition guide</span>
+      </div>
+  
+      <!-- Bot Follow-up -->
+      <div class="flex gap-2 items-start">
+        <div class="w-6 h-6 bg-purple-500 text-white flex items-center justify-center rounded-full text-xs">🤖</div>
+        <div class="bg-gray-100 px-4 py-2 rounded-xl">
+          What would you like to know more about? 😊
+        </div>
+      </div>
+    </div>
+  
+    <!-- Input Box -->
+    <div class="flex items-center border-t border-gray-200 p-3">
+      <input type="text" placeholder="Type your message..." class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring focus:ring-purple-300" />
+      <button class="ml-2 text-purple-600 hover:text-purple-800">
+        ➤
+      </button>
+    </div>
+  </div>
+  
+{% endblock body %}

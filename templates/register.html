@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block body %}
+  <div class="flex justify-center items-center min-h-screen bg-gray-100">
+    <form method="POST" class="bg-fuchsia-100 p-8 rounded-lg shadow-xl max-w-lg w-full">
+      {% csrf_token %}
+      <div class="text-center mb-8">
+        <h2 class="font-serif text-4xl text-slate-900 font-bold">Register Here</h2>
+        <p class="font-serif text-black mt-2 italic">(If you don't have an account)</p>
+      </div>
+
+      <!-- Username Field -->
+      <div class="mb-6">
+        <label for="username" class="block text-slate-800 font-serif text-base mb-2">Enter Your Username:</label>
+        <input type="text" id="username" name="username" required class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-purple-400 focus:outline-none text-slate-800 font-serif" />
+      </div>
+
+      <!-- Password Field -->
+      <div class="mb-6">
+        <label for="password1" class="block text-slate-800 font-serif text-base mb-2">Enter Your Password:</label>
+        <input type="password" id="password1" name="password1" required class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-purple-400 focus:outline-none text-slate-800 font-serif" />
+      </div>
+
+      <!-- Confirm Password Field -->
+      <div class="mb-6">
+        <label for="password2" class="block text-slate-800 font-serif text-base mb-2">Confirm Your Password:</label>
+        <input type="password" id="password2" name="password2" required class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-purple-400 focus:outline-none text-slate-800 font-serif" />
+      </div>
+
+      <!-- Error Handling -->
+      {% if form.errors %}
+        <div class="text-red-600 mb-4">
+          {% for field in form %}
+            {% for error in field.errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+          {% endfor %}
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Submit Button -->
+      <div class="text-center mt-6">
+        <button type="submit" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold px-6 py-2 rounded-full transition duration-300">
+          Register
+        </button>
+      </div>
+
+      <div class="text-center mt-4">
+        <p class="font-serif text-black mt-2 italic">Already have an account? <a href="{% url 'login' %}" class="text-blue-950 hover:text-red-950 hover:underline">Log in</a></p>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+
+{% block footer %}
+<!-- Footer content goes here -->
+{% endblock %}
